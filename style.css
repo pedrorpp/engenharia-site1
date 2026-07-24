@@ -1,0 +1,378 @@
+/* =========================================================
+   Pedro Rodrigues Pereira — Engenheiro Civil
+   Paleta derivada da placa de obra real (CREA-MG 134.293/D):
+   preto/amarelo de sinalização técnica, sem azul genérico.
+   ========================================================= */
+
+:root {
+  --bg:        #FAF8F3;
+  --bg-alt:    #F1ECDF;
+  --ink:       #1C1A17;
+  --ink-soft:  #56514A;
+  --yellow:    #F5C400;
+  --yellow-deep: #8C6600;
+  --line:      #E1DACB;
+  --white:     #FFFFFF;
+
+  --font-display: 'Space Grotesk', 'Arial Narrow', sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, monospace;
+
+  --max: 1120px;
+  --radius: 3px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+ul, dl { margin: 0; padding: 0; list-style: none; }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 10px 16px;
+  z-index: 999;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--yellow-deep);
+  outline-offset: 3px;
+}
+
+/* ================= TOPBAR ================= */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 248, 243, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand__mark { display: inline-flex; flex: none; }
+.brand__text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand__name { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; }
+.brand__role { font-size: 0.75rem; color: var(--ink-soft); }
+
+/* ================= BUTTONS ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn--primary {
+  background: var(--ink);
+  color: var(--yellow);
+}
+.btn--primary:hover { background: #000; }
+.btn--ghost {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.btn--ghost:hover { background: var(--ink); color: var(--bg); }
+.btn--whatsapp {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.btn--whatsapp:hover { background: var(--yellow-deep); color: var(--white); }
+.btn--small { padding: 9px 16px; font-size: 0.82rem; }
+.btn--block { width: 100%; }
+
+/* ================= TAG ================= */
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--yellow);
+  padding: 5px 10px;
+  border-radius: var(--radius);
+  margin-bottom: 28px;
+}
+
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  opacity: 0.6;
+}
+.hero__inner {
+  position: relative;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-bottom: 72px;
+}
+.hero__name {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-weight: 700;
+  line-height: 1.02;
+}
+.hero__role {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--ink-soft);
+  margin-top: 18px;
+}
+.hero__tagline {
+  max-width: 34ch;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  margin-top: 18px;
+}
+.hero__actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+.hero__truss {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 56px;
+  color: var(--ink);
+  opacity: 0.85;
+}
+
+/* ================= SECTIONS ================= */
+.section { padding: 88px 24px; border-bottom: 1px solid var(--line); }
+.section--alt { background: var(--bg-alt); }
+.section--dark { background: var(--ink); color: var(--bg); border-bottom: none; }
+
+.section__inner { max-width: var(--max); margin: 0 auto; }
+.section__inner--split {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+}
+
+.sheet-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: fit-content;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.05em;
+  position: sticky;
+  top: 90px;
+}
+.sheet-label__num { color: var(--yellow-deep); font-weight: 600; }
+.sheet-label__line { width: 22px; height: 1px; background: var(--ink-soft); display: inline-block; }
+.sheet-label__text { text-transform: uppercase; }
+.sheet-label--light { color: rgba(250,248,243,0.6); }
+.sheet-label--light .sheet-label__line { background: rgba(250,248,243,0.4); }
+.sheet-label--light .sheet-label__num { color: var(--yellow); }
+
+.lead {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  max-width: 62ch;
+  color: var(--ink-soft);
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.specs__item dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--yellow-deep);
+  margin-bottom: 6px;
+}
+.specs__item dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* ================= SERVICES ================= */
+.services {
+  display: flex;
+  flex-direction: column;
+}
+.services__item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 22px;
+  align-items: flex-start;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.services__item:last-child { border-bottom: 1px solid var(--line); }
+.services__icon { color: var(--yellow-deep); flex: none; }
+.services__item h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.services__item p {
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+/* ================= CONTATO ================= */
+.contact-heading {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 600;
+  max-width: 20ch;
+  margin-bottom: 44px;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 32px;
+  align-items: start;
+  padding-bottom: 44px;
+}
+.contact-list { display: flex; flex-direction: column; gap: 18px; }
+.contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: rgba(250,248,243,0.85);
+  font-size: 0.98rem;
+}
+.contact-list li svg { color: var(--yellow); flex: none; margin-top: 2px; }
+.contact-list a:hover { color: var(--yellow); }
+
+.map {
+  border: 1px solid rgba(250,248,243,0.15);
+  border-radius: var(--radius);
+  overflow: hidden;
+  line-height: 0;
+}
+.map iframe { width: 100%; height: 320px; border: 0; filter: grayscale(0.3) contrast(1.05); }
+
+/* ================= FOOTER ================= */
+.footer { background: var(--ink); color: var(--bg); padding: 32px 24px 40px; }
+.footer__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(250,248,243,0.15);
+}
+.footer__text { display: flex; flex-direction: column; font-size: 0.85rem; line-height: 1.4; }
+.footer__text strong { font-family: var(--font-display); font-weight: 600; }
+.footer__text span { color: rgba(250,248,243,0.6); }
+.footer__year { margin-left: auto; font-family: var(--font-mono); font-size: 0.78rem; color: rgba(250,248,243,0.5); }
+
+/* ================= FAB WHATSAPP ================= */
+.fab-whatsapp {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  z-index: 60;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-whatsapp:hover { transform: translateY(-2px) scale(1.04); background: var(--yellow-deep); color: var(--white); }
+
+/* ================= REVEAL ================= */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 860px) {
+  .section__inner--split { grid-template-columns: 1fr; gap: 20px; }
+  .sheet-label { position: static; }
+  .specs { grid-template-columns: 1fr; gap: 20px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .services__item { grid-template-columns: 32px 1fr; }
+}
+
+@media (max-width: 520px) {
+  .hero { padding-top: 72px; }
+  .hero__actions { flex-direction: column; align-items: stretch; }
+  .topbar__inner { padding: 12px 16px; }
+  .brand__role { display: none; }
+  .section { padding: 64px 16px; }
+}
